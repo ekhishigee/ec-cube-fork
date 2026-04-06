@@ -23,6 +23,10 @@ services:
     ## docker build -t ec-cube --no-cache --pull --build-arg TAG=8.1-apache .
     ## docker tag ec-cube ghcr.io/ec-cube/ec-cube-php:8.1-apache
     image: ${REGISTRY:-ghcr.io}/${IMAGE_NAME:-ec-cube/ec-cube-php}:${TAG:-8.1-apache}
+    command: >
+      sh -c "mkdir -p /var/www/html/var/sessions /var/www/html/var/cache
+      && chown -R www-data:www-data /var/www/html/var
+      && apache2-foreground"
     ports:
       - 8080:80
       - 4430:443
@@ -49,7 +53,7 @@ services:
       # ECCUBE_ADMIN_ALLOW_HOSTS: []
       # ECCUBE_FORCE_SSL: false
       # ECCUBE_PHPINFO_ENABLED=false
-      # ECCUBE_TEMPLATE_CODE: "default"
+      ECCUBE_TEMPLATE_CODE: "janna"
       # ECCUBE_COOKIE_NAME: "eccube"
       # ECCUBE_COOKIE_PATH: "/"
       # ECCUBE_COOKIE_LIFETIME: 0

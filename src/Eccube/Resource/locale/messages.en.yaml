@@ -52,6 +52,7 @@ common.gender: Gender
 common.job: Occupation
 common.birth_day: Date of Birth
 common.tax_include: Tax Incl.
+common.tax_exclude: Tax Excl.
 common.separator__range: "-"
 common.separator__colon: ":"
 common.quantity: Qty
