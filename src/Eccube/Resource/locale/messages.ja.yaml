@@ -52,6 +52,7 @@ common.gender: 性別
 common.job: 職業
 common.birth_day: 生年月日
 common.tax_include: 税込
+common.tax_exclude: 税抜
 common.separator__range: 〜
 common.separator__colon: ：
 common.quantity: 数量

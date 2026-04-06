@@ -164,8 +164,10 @@ file that was distributed with this source code.
                                                     <br>{{ ProductClass.ClassCategory2.ClassName.name }}：{{ ProductClass.ClassCategory2 }}
                                                 {% endif %}
                                             </div>
-                                            <div class="ec-cartRow__unitPrice">{{ CartItem.price|price }}</div>
-                                            <div class="ec-cartRow__sutbtotalSP">{{ 'common.subtotal__with_separator'|trans }}{{ CartItem.total_price|price }}</div>
+                                            {% set unit_price = display_customer_type_price_with_tax_rule(CartItem.price, Product, ProductClass) %}
+                                            {% set subtotal_price = unit_price * CartItem.quantity %}
+                                            <div class="ec-cartRow__unitPrice">{{ unit_price|price }}</div>
+                                            <div class="ec-cartRow__sutbtotalSP">{{ 'common.subtotal__with_separator'|trans }}{{ subtotal_price|price }}</div>
                                         </div>
                                     </li>
                                     <li class="ec-cartRow__amountColumn">
@@ -187,7 +189,7 @@ file that was distributed with this source code.
                                         </div>
                                     </li>
                                     <li class="ec-cartRow__subtotalColumn">
-                                        <div class="ec-cartRow__sutbtotal">{{ CartItem.total_price|price }}</div>
+                                        <div class="ec-cartRow__sutbtotal">{{ subtotal_price|price }}</div>
                                     </li>
                                 </ul>
                             {% endfor %}

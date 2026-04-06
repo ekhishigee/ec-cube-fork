@@ -9,6 +9,9 @@ For the full copyright and license information, please view the LICENSE
 file that was distributed with this source code.
 #}
 <div class="ec-headerNaviRole">
+    <script>
+        window.eccubeUseTaxIncludedPrice = {{ use_tax_included_price() ? 'true' : 'false' }};
+    </script>
     <div class="ec-headerNaviRole__left">
         <div class="ec-headerNaviRole__search">
             {{ render(path('block_search_product')) }}
@@ -21,6 +24,19 @@ file that was distributed with this source code.
         <div class="ec-headerNaviRole__nav">
             {{ include('Block/login.twig') }}
         </div>
+        <div class="ec-headerNav">
+    <div class="ec-headerNav__item">
+        <form method="post" action="{{ url('customer_type_switch') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('customer_type_switch') }}">
+            <select name="customer_type" class="form-select form-select-sm" onchange="this.form.submit()">
+                {% set currentType = current_customer_type() %}
+                {% for label, value in customer_type_choices() %}
+                    <option value="{{ value }}" {% if currentType == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+</div>
         <div class="ec-headerRole__cart">
             {{ include('Block/cart.twig') }}
         </div>

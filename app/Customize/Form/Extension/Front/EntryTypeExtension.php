@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Customize\Form\Extension\Front;
+
+use Customize\Common\CustomerType;
+use Eccube\Form\Type\Front\EntryType;
+use Symfony\Component\Form\AbstractTypeExtension;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Validator\Constraints\Choice;
+use Symfony\Component\Validator\Constraints\NotBlank;
+
+class EntryTypeExtension extends AbstractTypeExtension
+{
+    public static function getExtendedTypes(): iterable
+    {
+        return [EntryType::class];
+    }
+
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder->add('customer_type', ChoiceType::class, [
+            'label' => 'Customer Type',
+            'choices' => [
+                'Individual (B2C)' => CustomerType::INDIVIDUAL,
+                'Business (SME/B2B)' => CustomerType::SME,
+            ],
+            'expanded' => false,
+            'multiple' => false,
+            'required' => true,
+            'constraints' => [
+                new NotBlank(),
+                new Choice(['choices' => CustomerType::values()]),
+            ],
+            'eccube_form_options' => [
+                'auto_render' => true,
+                'form_theme' => null,
+                'style_class' => 'ec-select',
+            ],
+        ]);
+    }
+}
+
